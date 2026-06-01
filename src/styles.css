@@ -1,0 +1,242 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * TML — Tour My Land
+ * Luxury travel design system.
+ * Palette: deep ocean blue, sky, soft mist grey, ivory whites.
+ * Typography: Cormorant Garamond (serif headings) + Inter (sans body).
+ */
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ocean: var(--ocean);
+  --color-sky: var(--sky);
+  --color-mist: var(--mist);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+
+  --shadow-elegant: 0 30px 60px -30px color-mix(in oklab, var(--ocean) 35%, transparent);
+  --shadow-soft: 0 10px 40px -20px color-mix(in oklab, var(--ocean) 20%, transparent);
+
+  --gradient-ocean: linear-gradient(135deg, var(--ocean), var(--sky));
+  --gradient-overlay: linear-gradient(
+    180deg,
+    transparent 30%,
+    color-mix(in oklab, var(--ink) 75%, transparent)
+  );
+
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --radius: 0.375rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.22 0.04 250);
+
+  --card: oklch(0.99 0.005 240);
+  --card-foreground: oklch(0.22 0.04 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.04 250);
+
+  --primary: oklch(0.32 0.07 245); /* deep ocean blue */
+  --primary-foreground: oklch(0.985 0.005 240);
+
+  --secondary: oklch(0.96 0.012 240);
+  --secondary-foreground: oklch(0.32 0.07 245);
+
+  --muted: oklch(0.965 0.008 240);
+  --muted-foreground: oklch(0.48 0.025 250);
+
+  --accent: oklch(0.92 0.04 235); /* soft sky */
+  --accent-foreground: oklch(0.28 0.07 245);
+
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.92 0.012 245);
+  --input: oklch(0.93 0.012 245);
+  --ring: oklch(0.5 0.09 240);
+
+  /* Brand tokens */
+  --ocean: oklch(0.32 0.08 245);
+  --sky: oklch(0.68 0.11 235);
+  --mist: oklch(0.93 0.012 240);
+  --sand: oklch(0.97 0.012 80);
+  --ink: oklch(0.18 0.03 250);
+
+  --sidebar: oklch(0.985 0.005 240);
+  --sidebar-foreground: oklch(0.22 0.04 250);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --chart-1: oklch(0.6 0.12 235);
+  --chart-2: oklch(0.5 0.1 245);
+  --chart-3: oklch(0.7 0.08 220);
+  --chart-4: oklch(0.4 0.08 250);
+  --chart-5: oklch(0.8 0.05 230);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--ocean) 25%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .text-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+
+  .container-tml {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    max-width: 1280px;
+  }
+  @media (min-width: 768px) {
+    .container-tml {
+      padding-inline: 2rem;
+    }
+  }
+
+  .gradient-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hover-lift {
+    transition:
+      transform 0.6s var(--ease-elegant),
+      box-shadow 0.6s var(--ease-elegant);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .image-zoom {
+    overflow: hidden;
+  }
+  .image-zoom img {
+    transition: transform 1.2s var(--ease-elegant);
+  }
+  .image-zoom:hover img {
+    transform: scale(1.06);
+  }
+
+  .fade-up {
+    animation: fade-up 0.9s var(--ease-elegant) both;
+  }
+
+  .divider-line {
+    display: inline-block;
+    width: 48px;
+    height: 1px;
+    background: color-mix(in oklab, var(--ocean) 50%, transparent);
+    vertical-align: middle;
+    margin: 0 0.75rem;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
